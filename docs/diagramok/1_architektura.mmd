@@ -1,0 +1,36 @@
+flowchart TB
+  VENT(["Ventilátor<br/>(fizikai folyamat)<br/>25 Hz névleges"])
+  ACC["Gyorsulásmérő<br/>(jelátalakító)<br/>1 kHz, ±2 g, m/s²"]
+  EDGE["Peremfeldolgozás<br/>1 s ablak:<br/>RMS, FFT-csúcs"]
+  AKT["Aktuátor<br/>fordulatszám-<br/>szabályozó"]
+  BROKER[("MQTT-közvetítő<br/>helyi: Mosquitto :1883<br/>felhő: test.mosquitto.org")]
+  DET["Állapotértelmező<br/>fix / adaptív / medián<br/>+ beavatkozási döntés"]
+  LOG[("CSV-naplók")]
+  HMI["Műszerfal<br/>grafikon, állapot,<br/>Javítás gomb"]
+  KARB(["Karbantartó<br/>(ember)"])
+
+  subgraph CS["Érzékelő-csomópont (szimulált; valós megfelelő: ESP32 + ADXL345)"]
+    direction LR
+    VENT
+    ACC
+    EDGE
+    AKT
+  end
+  VENT -- rezgés --> ACC
+  ACC -- "1000 minta/s" --> EDGE
+  EDGE == "T1: …/jellemzok<br/>JSON, 1 Hz, QoS 0" ==> BROKER
+  BROKER == "T1" ==> DET
+  DET --> LOG
+  DET == "T2: …/allapot (retain)<br/>T3: …/parancs LASSITAS" ==> BROKER
+  BROKER == "T3: …/parancs" ==> AKT
+  AKT -- fordulatszám --> VENT
+  BROKER == "T1, T2" ==> HMI
+  HMI == "T3: JAVITAS" ==> BROKER
+  HMI <-- "kijelzés / nyugta" --> KARB
+
+  classDef perem fill:#e8f0fb,stroke:#4a6fa5
+  classDef szolg fill:#eef6ea,stroke:#5a8a4a
+  classDef ember fill:#fbf1e3,stroke:#b07a2a
+  class VENT,ACC,EDGE,AKT perem
+  class DET,LOG szolg
+  class HMI,KARB ember

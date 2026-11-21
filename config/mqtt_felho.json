@@ -1,0 +1,5 @@
+{
+  "broker": "test.mosquitto.org",
+  "port": 1883,
+  "gep_azonosito": "sze-cyan66/ventilator/1"
+}

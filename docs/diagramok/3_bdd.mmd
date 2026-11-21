@@ -1,0 +1,54 @@
+classDiagram
+  direction TB
+  class Allapotfigyelo_rendszer {
+    <<block>>
+  }
+  class Erzekelo_csomopont {
+    <<block>>
+    values
+    FS = 1000 Hz
+    ablak = 1 s
+    lepes() jellemzok
+  }
+  class Gyorsulasmero {
+    <<block>>
+    values
+    meresi_tartomany = ±19,6 m/s²
+    zaj_szoras = 0,3 m/s²
+  }
+  class Peremfeldolgozo {
+    <<block>>
+    jellemzok(jel) rms, csucs_frekv, csucs_ampl
+  }
+  class Aktuator {
+    <<block>>
+    values
+    fordulat_arany = 0,6 … 1,0
+    lassit(arany)
+    javit()
+  }
+  class MQTT_kozvetito {
+    <<block>>
+    values
+    port = 1883
+    QoS = 0 / 1
+  }
+  class Allapotertelmezo {
+    <<block>>
+    values
+    modszer = fix | adaptiv | median
+    tanulasi_ido = 30 s
+    median_ablak = 7 s
+    lep(csucs) allapot
+  }
+  class Muszerfal {
+    <<block>>
+    javitas_gomb()
+  }
+  Allapotfigyelo_rendszer *-- Erzekelo_csomopont
+  Allapotfigyelo_rendszer *-- MQTT_kozvetito
+  Allapotfigyelo_rendszer *-- Allapotertelmezo
+  Allapotfigyelo_rendszer *-- Muszerfal
+  Erzekelo_csomopont *-- Gyorsulasmero
+  Erzekelo_csomopont *-- Peremfeldolgozo
+  Erzekelo_csomopont *-- Aktuator

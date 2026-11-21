@@ -1,0 +1,10 @@
+flowchart LR
+  V["Ventilátor<br/>(fizikai folyamat)"]
+  K["Karbantartó<br/>(ember)"]
+  P(("0<br/>Ventilátor-<br/>állapotfigyelő<br/>rendszer"))
+  N[("D1 Mérési és<br/>állapotnaplók")]
+  V -- "rezgésgyorsulás [m/s², 1 kHz]" --> P
+  P -- "fordulatszám-parancs" --> V
+  P -- "állapot, riasztás, trend" --> K
+  K -- "javítás nyugtázása" --> P
+  P -- "jellemzők, állapotok, késleltetés" --> N

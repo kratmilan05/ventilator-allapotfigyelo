@@ -1,0 +1,12 @@
+stateDiagram-v2
+  [*] --> TANULAS : indulás (adaptív módszerek)
+  [*] --> NORMAL : indulás (fix módszer)
+  TANULAS --> NORMAL : 30 s után küszöbök kiszámítva
+  NORMAL --> FIGYELMEZTETES : érték ≥ figyelmeztetési küszöb
+  FIGYELMEZTETES --> NORMAL : érték < figyelmeztetési küszöb
+  FIGYELMEZTETES --> RIASZTAS : érték ≥ riasztási küszöb
+  NORMAL --> RIASZTAS : érték ≥ riasztási küszöb
+  RIASZTAS --> FIGYELMEZTETES : érték < riasztási küszöb (nem vezérlő mód)
+  RIASZTAS --> LASSITVA : vezérlő mód / LASSITAS parancs
+  LASSITVA --> LASSITVA : reteszelve
+  LASSITVA --> NORMAL : JAVITAS nyugta (karbantartó)

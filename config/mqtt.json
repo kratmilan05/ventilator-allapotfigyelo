@@ -1,0 +1,5 @@
+{
+  "broker": "localhost",
+  "port": 1883,
+  "gep_azonosito": "ventilator/1"
+}
