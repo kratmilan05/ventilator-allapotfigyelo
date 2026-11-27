@@ -4,17 +4,7 @@ Kiegyensúlyozatlanság korai felismerése rezgésjel alapján, MQTT-alapú publ
 beavatkozással és karbantartói visszacsatolással.
 
 **Szerző:** Kratochvill Milán (CYAN66) · Széchenyi István Egyetem, GKNB_INTM087, 2026/27/1
-**Videó a működésről:** _(link a feltöltés után)_
-
-```
-szimulált ventilátor ─► gyorsulásmérő (1 kHz) ─► peremfeldolgozás (RMS, FFT-csúcs, 1 Hz)
-   ▲                                                   │ MQTT: …/jellemzok
-   │ fordulatszám                                      ▼
-aktuátor ◄── MQTT: …/parancs ◄── állapotértelmező ◄── közvetítő (Mosquitto / test.mosquitto.org)
-                                     │ …/allapot           │
-                                     ▼                     ▼
-                                 CSV-naplók          műszerfal ◄─► karbantartó (Javítás gomb)
-```
+**Videó a működésről:** (https://youtu.be/KiTNLjguvrE)
 
 ## Telepítés
 
