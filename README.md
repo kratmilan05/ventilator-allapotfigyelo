@@ -8,7 +8,7 @@ beavatkozással és karbantartói visszacsatolással.
 
 ## Telepítés
 
-1. Python 3.10+ és [Eclipse Mosquitto](https://mosquitto.org/download/) (Windowson szolgáltatásként fut, 1883-as port).
+1. Python 3.10+ és [Eclipse Mosquitto] (Windowson szolgáltatásként fut, 1883-as port).
 2. A projektmappában: `py -m pip install -r requirements.txt`
 
 ## Indítás (a projektmappából, külön ablakokban)
